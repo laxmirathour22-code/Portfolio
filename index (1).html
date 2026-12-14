@@ -119,9 +119,9 @@ const root=document.documentElement, toggle=document.getElementById('themeToggle
 // Always start in light mode; the toggle can switch themes while the page is open.
 root.dataset.theme='light';
 localStorage.removeItem('lr-theme');
-function syncIcon(){toggle.textContent=root.dataset.theme==='dark'?'☀':'☾';}
+function syncIcon(){toggle.textContent=root.dataset.theme==='light'?'☀':'☾';}
 syncIcon();
-toggle.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';syncIcon();});
+toggle.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='light'?'light':'dark';syncIcon();});
 const menu=document.getElementById('menuBtn'), links=document.getElementById('navLinks');
 menu.addEventListener('click',()=>links.classList.toggle('open'));
 links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
